@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty step set has the empty family of coefficients. In dimension zero, the only possible step is the zero vector and the length-one row forces its coefficient to vanish.",
+      "clause": "dimension-and-step-set",
+      "conclusion": "The implication applies to each such model.",
+      "definitions": "A lattice point is an integer-valued function on Fin d. A Finset represents the finite set of distinct integer vectors.",
+      "dependencies": "Paper p. 1 defines a finite step set and p. 23 §5.1 fixes integer coordinates and arbitrary dimension. Target.lean lines 5–8 fix the point and membership types.",
+      "hypotheses": "Steps can have arbitrary integer coordinates. The source gives no global restriction to small steps, nonsingular sets or sets whose steps all occur on admissible origin walks.",
+      "nonvacuity": "For example, dimension one and the singleton step set containing the positive unit vector give an admissible model.",
+      "quantifiers": "Universal over the dimension and the finite step set.",
+      "scope_and_credit": "The model domain for the four authors’ Conjecture 22 at p. 30 §5.6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predecessor may lie outside the orthant even though the row endpoint lies inside it.",
+      "clause": "step-coordinate",
+      "conclusion": "The predecessor coordinate is the endpoint coordinate minus the corresponding coordinate of the step.",
+      "definitions": "The paper’s projection is evaluation of the step vector at the coordinate. Fin d indexes the same d coordinates from zero.",
+      "dependencies": "Paper p. 23 §5.1 defines the coordinate projection and p. 30 equation (37) uses it. Target.lean lines 5–8 supply the underlying integer vector.",
+      "hypotheses": "Step coordinates are signed integers. Endpoint coordinates are cast from naturals before subtraction.",
+      "nonvacuity": "At the origin with a positive unit step, the predecessor has a negative coordinate. Integer subtraction represents this value.",
+      "quantifiers": "Each coordinate k runs over the dimension and s runs over the step set.",
+      "scope_and_credit": "Coordinate convention of Courtiel, Melczer, Mishna and Raschel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative endpoint admits no valid word because the final vertex is checked. Repeated uses of a given step are allowed in a word.",
+      "clause": "unweighted-origin-walk-count",
+      "conclusion": "The natural-valued count is the number of legal unweighted origin walks of the given length to the endpoint.",
+      "definitions": "List.ofFn represents the ordered step word. Starting from zero, scanl lists each partial sum including the initial and final vertices. The fold produces the final position. Every valid word contributes one.",
+      "dependencies": "Paper p. 30 Conjecture 22 defines the walk count. The paper’s p. 2 walk convention requires each step to come from the set. The target uses the finite function space on Fin n and list scans.",
+      "hypotheses": "All partial sums lie in the nonnegative orthant and the final position equals the prescribed endpoint.",
+      "nonvacuity": "The one-letter word with step +1 in dimension one contributes one to the count at endpoint +1.",
+      "quantifiers": "The count sums over every word of the specified length from the step set.",
+      "scope_and_credit": "This is the four authors’ unweighted count from the origin. The count has one fixed starting point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is zero the predecessor length is minus one. When n is one it is zero. When S is empty, only the zero-length walk exists.",
+      "clause": "zero-extensions-and-empty-walk",
+      "conclusion": "Negative lengths and negative predecessor endpoints contribute zero. Length zero contributes one only at the origin. The row at n equal to zero is therefore an identity.",
+      "definitions": "Int.negSucc contributes zero. At length zero the sole word is empty, its scan contains the origin and its final position is zero.",
+      "dependencies": "Paper p. 10 §3.1 distinguishes the empty walk. Paper p. 29 gives nonnegative coefficient indices and p. 30 uses length n minus one. The manuscript makes the zero-extension convention explicit.",
+      "hypotheses": "The shifted length is computed as integer n minus one. The orthant test includes the final position.",
+      "nonvacuity": "At n equal to one, each step lying in the orthant is tested by the row whose endpoint is that step.",
+      "quantifiers": "The definition extends to signed lengths and signed predecessor coordinates. The row variable itself remains natural.",
+      "scope_and_credit": "The implicit boundary conventions are made explicit for the original equation (37).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero family satisfies every row. Negative and zero coefficients are permitted.",
+      "clause": "fixed-coefficient-family",
+      "conclusion": "The implication applies to any family satisfying the relation, as in the paper’s sole-solution assertion.",
+      "definitions": "The step-set subtype indexes the coefficient family. The real scalar type makes the paper’s unspecified constants explicit.",
+      "dependencies": "Paper p. 30 introduces the family and p. 31 identifies its entries as the unknowns of the homogeneous system. The real scalar choice also reflects the use in Proposition 23. Real and complex independence agree for integer counts by taking real and imaginary parts.",
+      "hypotheses": "The coefficients are constants across all rows and have no sign restriction.",
+      "nonvacuity": "With a nonempty step set there are nonzero coefficient families to test.",
+      "quantifiers": "One arbitrary family for the fixed step set is quantified before every endpoint and length.",
+      "scope_and_credit": "This family is the one in the four authors’ Conjecture 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero endpoint is allowed. At n equal to zero all summands are zero. The natural endpoint coordinates can include zeros on boundary faces.",
+      "clause": "all-row-indices",
+      "conclusion": "The antecedent is the whole infinite system for each fixed model.",
+      "definitions": "The row index consists of the endpoint function and the time coordinate.",
+      "dependencies": "Paper p. 29 describes nonnegative coefficient indices and p. 30 uses a (d + 1)-tuple in the assertion.",
+      "hypotheses": "The same family satisfies every row, including rows at unreachable endpoints.",
+      "nonvacuity": "The first nontrivial rows at n equal to one test exactly the in-orthant steps via the empty walk.",
+      "quantifiers": "Universal over every natural d-tuple of endpoint coordinates and every natural length index.",
+      "scope_and_credit": "The finite-cutoff discussion on pp. 31–32 supplies context for the original all-row quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty sum is zero. A negative shifted length or an invalid predecessor endpoint gives a zero term.",
+      "clause": "shifted-sum",
+      "conclusion": "Each row sum equals zero in the reals.",
+      "definitions": "Each term multiplies the real coefficient by the natural walk count cast to the reals, with coordinatewise predecessor shift and integer time shift.",
+      "dependencies": "Paper p. 30 equation (37) fixes the signs, indexing, equality and length shift.",
+      "hypotheses": "Exactly the homogeneous relation in equation (37) is required at each row.",
+      "nonvacuity": "For the positive unit step in dimension one, the row at endpoint one and n equal to one has multiplier one.",
+      "quantifiers": "The finite sum includes every step, within the scope of the universal row quantifier.",
+      "scope_and_credit": "The sum is the relation stated by Courtiel, Melczer, Mishna and Raschel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty S the conclusion holds vacuously. A nonzero family supported on an unusable step can satisfy even the entire antecedent.",
+      "clause": "all-coefficients-zero",
+      "conclusion": "The displayed implication represents the affirmative conjecture. The documented counterexample has the direction of its negation.",
+      "definitions": "The conclusion is pointwise equality of the coefficients to zero.",
+      "dependencies": "Paper p. 30 immediately after equation (37) fixes the implication and Proposition 23 then uses it toward Conjecture 21.",
+      "hypotheses": "Only the all-row homogeneous identity for the fixed family is needed in the antecedent.",
+      "nonvacuity": "The zero family always satisfies the antecedent. The later three-dimensional witness gives a nonzero family satisfying it for that model.",
+      "quantifiers": "Universal over every step of the fixed model, after assuming the all-row identity for the same family.",
+      "scope_and_credit": "This is the standalone numbered Conjecture 22 of the four authors. Conjecture 21 concerns weighted series and Conjecture 29 concerns universality classes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cfd29ceeabe60000a3be0d5cf001f4709840bec4d1a54db9c372f282566eb4ad",
+  "repository": "lean4human/L4H-20261213-221606-C273-CourtielShiftedOrthantWalkCountsLinearIndependence",
+  "reviewer_operation": "site-review-B0jtDyZewEH4qD8IqDfnRY4RxDrMC4lUDZn9Cq3_2jM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered passage on printed p. 30 begins with the unweighted count and ends with every coefficient being zero. The finite integer step set and projection are supplied by pp. 1–2 and 23, and pp. 28–29 give the nonnegative coefficient indices. The frozen target includes the count, signed shifts, universal indexing and direction of the implication. The zero extension makes boundary rows well-defined. Pages 30–32 record the separate implication to Conjecture 21, the restricted Proposition 24 and the finite-cutoff discussion. The pinned Trureturing dossier provides a later written disproof of the complete statement via a single admissible model. The manuscript and both management-detail languages preserve the original conjecture as the proposition under review.",
+  "source_digest": "b4a742d72fac00f0b35a2281ea814229d79b7558d1956814fc21da6b59958e06",
+  "target_id": "proposition"
+}

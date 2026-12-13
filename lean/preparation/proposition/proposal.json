@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any dimension $d$ and finite step set $S\\subseteq\\mathbb{Z}^d$",
+      "id": "dimension-and-step-set",
+      "lean_fragment": "  ∀ (d : ℕ) (S : Finset (CourtielLatticePoint d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\pi_k(s)$ for the $k$th coordinate of $s$.",
+      "id": "step-coordinate",
+      "lean_fragment": "fun k => (i k : ℤ) - s.val k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer length $m\\ge 0$, let $w_{j_1,\\ldots,j_d}(m)$ count the walks of $m$ steps in $S$ that start at the origin, end at $(j_1,\\ldots,j_d)$ and stay in the nonnegative orthant at every vertex.",
+      "id": "unweighted-origin-walk-count",
+      "lean_fragment": "  | Int.ofNat n =>\n    ∑ steps : Fin n → CourtielLatticeStep S,\n      let word := List.ofFn steps\n      let advance := fun (p : CourtielLatticePoint d) (s : CourtielLatticeStep S) => p + s.val\n      if (∀ p ∈ word.scanl advance 0, ∀ k : Fin d, 0 ≤ p k) ∧\n          word.foldl advance 0 = endpoint\n      then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set the count to zero if any endpoint coordinate is negative or if $m<0$. The empty walk gives count one at the origin for $m=0$ and zero at all other endpoints. Thus the $n=0$ row of equation (37) is identically zero.",
+      "id": "zero-extensions-and-empty-walk",
+      "lean_fragment": "  exact match length with\n  | Int.negSucc _ => 0\n  | Int.ofNat n =>\n    ∑ steps : Fin n → CourtielLatticeStep S,\n      let word := List.ofFn steps\n      let advance := fun (p : CourtielLatticePoint d) (s : CourtielLatticeStep S) => p + s.val\n      if (∀ p ∈ word.scanl advance 0, ∀ k : Fin d, 0 ≤ p k) ∧\n          word.foldl advance 0 = endpoint\n      then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "suppose a family of real constants $(\\mu_s)_{s\\in S}$ satisfies",
+      "id": "fixed-coefficient-family",
+      "lean_fragment": "(μ : CourtielLatticeStep S → ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every endpoint $(i_1,\\ldots,i_d)\\in\\mathbb{N}^d$ and every $n\\in\\mathbb{N}$.",
+      "id": "all-row-indices",
+      "lean_fragment": "∀ (i : Fin d → ℕ) (n : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{s\\in S}\\mu_s\\,w_{i_1-\\pi_1(s),\\ldots,i_d-\\pi_d(s)}(n-1)=0\\tag{37}$$",
+      "id": "shifted-sum",
+      "lean_fragment": "      (∑ s : CourtielLatticeStep S,\n        μ s * (courtielOrthantWalkCount S (fun k => (i k : ℤ) - s.val k)\n          ((n : ℤ) - 1) : ℝ)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $\\mu_s=0$ for every $s\\in S$.",
+      "id": "all-coefficients-zero",
+      "lean_fragment": "    ∀ s : CourtielLatticeStep S, μ s = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-365d67153f2049a210a4b348be3c7760057cafbe",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the conjecture as a standalone statement about unweighted walks in a nonnegative orthant. The written counterexample uses a step that cannot appear in any walk from the origin and whose coefficient is the only nonzero one.",
+      "credit": "Julien Courtiel, Stephen Melczer, Marni Mishna and Kilian Raschel posed Conjecture 22 in Weighted Lattice Walks and Universality Classes. The Trureturing problem dossier gives the three-dimensional counterexample.",
+      "motivation": "The conjecture asks whether walks starting at the origin provide enough information to distinguish the contribution of each step to a linear relation.",
+      "statement": "For any dimension $d$ and finite step set $S\\subseteq\\mathbb{Z}^d$, suppose a family of real constants $(\\mu_s)_{s\\in S}$ satisfies\n\n$$\\sum_{s\\in S}\\mu_s\\,w_{i_1-\\pi_1(s),\\ldots,i_d-\\pi_d(s)}(n-1)=0\\tag{37}$$\n\nfor every endpoint $(i_1,\\ldots,i_d)\\in\\mathbb{N}^d$ and every $n\\in\\mathbb{N}$. Then $\\mu_s=0$ for every $s\\in S$.",
+      "title": "Courtiel et al.’s Conjecture 22 on linear independence of shifted orthant walk counts"
+    },
+    "zh": {
+      "contribution": "本条目将原猜想独立形式化为关于非负正交象限中无权格路的命题。书面反例把唯一的非零系数赋给任何从原点出发的合法格路都无法使用的步。",
+      "credit": "Julien Courtiel、Stephen Melczer、Marni Mishna 和 Kilian Raschel 在《加权格路与普适类》中提出猜想 22。Trureturing 问题档案给出了三维反例。",
+      "motivation": "该猜想考察从原点出发的格路计数是否足以区分线性关系中各个步向量的贡献。",
+      "statement": "维数 $d$ 和有限步集 $S\\subseteq\\mathbb{Z}^d$ 任取。设一族实常数 $(\\mu_s)_{s\\in S}$ 对每个终点 $(i_1,\\ldots,i_d)\\in\\mathbb{N}^d$ 和每个 $n\\in\\mathbb{N}$ 都满足\n\n$$\\sum_{s\\in S}\\mu_s\\,w_{i_1-\\pi_1(s),\\ldots,i_d-\\pi_d(s)}(n-1)=0\\tag{37}$$\n\n则每个 $s\\in S$ 都有 $\\mu_s=0$。",
+      "title": "非负正交象限格路计数平移的线性无关性（Courtiel 等人的猜想 22）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-221606-C273-CourtielShiftedOrthantWalkCountsLinearIndependence",
+  "review_scope": {
+    "boundary_cases": "Signed predecessor coordinates and lengths give zero counts when outside the permitted range. The zero-length walk contributes one at the origin. The added row at time zero is identically zero. The empty step set and dimension zero satisfy the statement at their respective instances. The step set may include steps unreachable from the origin.",
+    "correspondence": {
+      "conclusion": "Every coefficient in that family vanishes.",
+      "correspondence": "Target.lean lines 5–8 represent the points and steps, lines 12–24 count words with the prescribed final position and legal vertices, and lines 27–33 encode the homogeneous system and implication.",
+      "definitions": "Paper pp. 1–2 and 23 supply the finite integer step set and coordinates. A walk is a finite word over its steps from the origin, whose prefix sums stay in the orthant and whose final position determines the count.",
+      "hypotheses": "For a given dimension and finite step set, a single real family satisfies equation (37) at every nonnegative endpoint and time index.",
+      "reviewer": "site-review-B0jtDyZewEH4qD8IqDfnRY4RxDrMC4lUDZn9Cq3_2jM",
+      "scope": "The four authors’ full Conjecture 22 in arbitrary dimension. Proposition 23 relates it to Conjecture 21 in one direction. Proposition 24 proves the restricted small-step case containing the all-ones step. Section 5.6.2 discusses the finite cutoff, and Conjecture 29 concerns universality classes.",
+      "source_statement": "Weighted Lattice Walks and Universality Classes, arXiv:1609.05839v2, printed page 30, §5.6.1, Conjecture 22 and equation (37). The statement concerns which families of constants solve the homogeneous system of shifted unweighted origin-walk counts."
+    },
+    "dependencies": "The source conventions come from pp. 1–2, 10, 23 and 28–30 of the fixed paper. The target defines its own count using finite function spaces, list scans and sums from Mathlib. The proposition has no dependency on Trureturing.",
+    "domains": "Dimension and row length are naturals, step sets are finite subsets of the integer lattice, coefficients are real, row endpoints are nonnegative lattice points, predecessor endpoints and count lengths are signed integers, and counts are natural.",
+    "nonvacuity": "A positive unit step in dimension one gives an origin walk and an informative row at time one. The zero family solves every homogeneous system. The later three-dimensional written example supplies a nonzero solution for one admissible model.",
+    "preparer": "site-publication-365d67153f2049a210a4b348be3c7760057cafbe",
+    "reviewer": "site-review-B0jtDyZewEH4qD8IqDfnRY4RxDrMC4lUDZn9Cq3_2jM",
+    "source_sha256": "b4a742d72fac00f0b35a2281ea814229d79b7558d1956814fc21da6b59958e06",
+    "target_digest": "866fb1615694bf4fa1b1e2fea72c4d7d580159c1b8e6ac803915ed95fc5adce5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Julien Courtiel",
+      "Stephen Melczer",
+      "Marni Mishna",
+      "Kilian Raschel"
+    ],
+    "locator": "Printed page 30, Section 5.6.1, Conjecture 22, equation (37).",
+    "path": "README.md",
+    "prior_credit": "Courtiel, Melczer, Mishna and Raschel posed Conjecture 22. The Trureturing dossier gives a three-dimensional counterexample using a coefficient supported on a step whose predecessor counts vanish.",
+    "revision": "365d67153f2049a210a4b348be3c7760057cafbe",
+    "sha256": "b4a742d72fac00f0b35a2281ea814229d79b7558d1956814fc21da6b59958e06"
+  },
+  "source_digest": "b4a742d72fac00f0b35a2281ea814229d79b7558d1956814fc21da6b59958e06",
+  "sources": {
+    "README.md": {
+      "sha256": "b4a742d72fac00f0b35a2281ea814229d79b7558d1956814fc21da6b59958e06"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev CourtielLatticePoint (d : ℕ) := Fin d → ℤ\n\nabbrev CourtielLatticeStep {d : ℕ} (S : Finset (CourtielLatticePoint d)) :=\n  {s : CourtielLatticePoint d // s ∈ S}\n\n/-- Unweighted origin walks. The list of vertices includes the origin and the final vertex.\nA negative length contributes zero. -/\nnoncomputable def courtielOrthantWalkCount {d : ℕ}\n    (S : Finset (CourtielLatticePoint d)) (endpoint : CourtielLatticePoint d)\n    (length : ℤ) : ℕ := by\n  classical\n  exact match length with\n  | Int.negSucc _ => 0\n  | Int.ofNat n =>\n    ∑ steps : Fin n → CourtielLatticeStep S,\n      let word := List.ofFn steps\n      let advance := fun (p : CourtielLatticePoint d) (s : CourtielLatticeStep S) => p + s.val\n      if (∀ p ∈ word.scanl advance 0, ∀ k : Fin d, 0 ≤ p k) ∧\n          word.foldl advance 0 = endpoint\n      then 1 else 0\n\n/-- Conjecture 22 of Courtiel, Melczer, Mishna and Raschel, equation (37). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (S : Finset (CourtielLatticePoint d)) (μ : CourtielLatticeStep S → ℝ),\n    (∀ (i : Fin d → ℕ) (n : ℕ),\n      (∑ s : CourtielLatticeStep S,\n        μ s * (courtielOrthantWalkCount S (fun k => (i k : ℤ) - s.val k)\n          ((n : ℤ) - 1) : ℝ)) = 0) →\n    ∀ s : CourtielLatticeStep S, μ s = 0\n",
+    "state": "preparing",
+    "target_digest": "866fb1615694bf4fa1b1e2fea72c4d7d580159c1b8e6ac803915ed95fc5adce5"
+  },
+  "target_id": "proposition"
+}

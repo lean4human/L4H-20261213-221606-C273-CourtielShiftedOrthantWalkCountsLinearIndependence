@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "866fb1615694bf4fa1b1e2fea72c4d7d580159c1b8e6ac803915ed95fc5adce5",
-      "source": {
-        "revision": "365d67153f2049a210a4b348be3c7760057cafbe",
-        "path": "README.md",
-        "sha256": "b4a742d72fac00f0b35a2281ea814229d79b7558d1956814fc21da6b59958e06",
-        "authors": [
-          "Julien Courtiel",
-          "Stephen Melczer",
-          "Marni Mishna",
-          "Kilian Raschel"
-        ],
-        "locator": "Printed page 30, Section 5.6.1, Conjecture 22, equation (37).",
-        "prior_credit": "Courtiel, Melczer, Mishna and Raschel posed Conjecture 22. The Trureturing dossier gives a three-dimensional counterexample using a coefficient supported on a step whose predecessor counts vanish."
-      },
       "reading": {
         "en": {
           "statement": "For any dimension $d$ and finite step set $S\\subseteq\\mathbb{Z}^d$, suppose a family of real constants $(\\mu_s)_{s\\in S}$ satisfies\n\n$$\\sum_{s\\in S}\\mu_s\\,w_{i_1-\\pi_1(s),\\ldots,i_d-\\pi_d(s)}(n-1)=0\\tag{37}$$\n\nfor every endpoint $(i_1,\\ldots,i_d)\\in\\mathbb{N}^d$ and every $n\\in\\mathbb{N}$. Then $\\mu_s=0$ for every $s\\in S$.",
@@ -38,7 +23,46 @@
           "title": "非负正交象限格路计数平移的线性无关性（Courtiel 等人的猜想 22）",
           "value": "该猜想考察从原点出发的格路计数能否区分线性关系中各个步向量的贡献。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Signed predecessor coordinates and lengths give zero counts when outside the permitted range. The zero-length walk contributes one at the origin. The added row at time zero is identically zero. The empty step set and dimension zero satisfy the statement at their respective instances. The step set may include steps unreachable from the origin.",
+        "correspondence": {
+          "conclusion": "Every coefficient in that family vanishes.",
+          "correspondence": "Target.lean lines 5–8 represent the points and steps, lines 12–24 count words with the prescribed final position and legal vertices, and lines 27–33 encode the homogeneous system and implication.",
+          "definitions": "Paper pp. 1–2 and 23 supply the finite integer step set and coordinates. A walk is a finite word over its steps from the origin, whose prefix sums stay in the orthant and whose final position determines the count.",
+          "hypotheses": "For a given dimension and finite step set, a single real family satisfies equation (37) at every nonnegative endpoint and time index.",
+          "reviewer": "site-review-B0jtDyZewEH4qD8IqDfnRY4RxDrMC4lUDZn9Cq3_2jM",
+          "scope": "The four authors’ full Conjecture 22 in arbitrary dimension. Proposition 23 relates it to Conjecture 21 in one direction. Proposition 24 proves the restricted small-step case containing the all-ones step. Section 5.6.2 discusses the finite cutoff, and Conjecture 29 concerns universality classes.",
+          "source_statement": "Weighted Lattice Walks and Universality Classes, arXiv:1609.05839v2, printed page 30, §5.6.1, Conjecture 22 and equation (37). The statement concerns which families of constants solve the homogeneous system of shifted unweighted origin-walk counts."
+        },
+        "dependencies": "The source conventions come from pp. 1–2, 10, 23 and 28–30 of the fixed paper. The target defines its own count using finite function spaces, list scans and sums from Mathlib. The proposition has no dependency on Trureturing.",
+        "domains": "Dimension and row length are naturals, step sets are finite subsets of the integer lattice, coefficients are real, row endpoints are nonnegative lattice points, predecessor endpoints and count lengths are signed integers, and counts are natural.",
+        "evidence": {
+          "audit_sha256": "06848e2d03394d3cf0aceea5c714b087fb48688e5974bac032b9b41c34496448",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cfd29ceeabe60000a3be0d5cf001f4709840bec4d1a54db9c372f282566eb4ad"
+        },
+        "nonvacuity": "A positive unit step in dimension one gives an origin walk and an informative row at time one. The zero family solves every homogeneous system. The later three-dimensional written example supplies a nonzero solution for one admissible model.",
+        "preparer": "site-publication-365d67153f2049a210a4b348be3c7760057cafbe",
+        "reviewer": "site-review-B0jtDyZewEH4qD8IqDfnRY4RxDrMC4lUDZn9Cq3_2jM",
+        "source_sha256": "b4a742d72fac00f0b35a2281ea814229d79b7558d1956814fc21da6b59958e06",
+        "target_digest": "866fb1615694bf4fa1b1e2fea72c4d7d580159c1b8e6ac803915ed95fc5adce5"
+      },
+      "source": {
+        "authors": [
+          "Julien Courtiel",
+          "Stephen Melczer",
+          "Marni Mishna",
+          "Kilian Raschel"
+        ],
+        "locator": "Printed page 30, Section 5.6.1, Conjecture 22, equation (37).",
+        "path": "README.md",
+        "prior_credit": "Courtiel, Melczer, Mishna and Raschel posed Conjecture 22. The Trureturing dossier gives a three-dimensional counterexample using a coefficient supported on a step whose predecessor counts vanish.",
+        "revision": "365d67153f2049a210a4b348be3c7760057cafbe",
+        "sha256": "b4a742d72fac00f0b35a2281ea814229d79b7558d1956814fc21da6b59958e06"
+      },
+      "state": "ready",
+      "target_digest": "866fb1615694bf4fa1b1e2fea72c4d7d580159c1b8e6ac803915ed95fc5adce5"
     }
   }
 }
